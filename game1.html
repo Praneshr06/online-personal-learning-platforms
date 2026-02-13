@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logical Aptitude Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f8f9fa;
+        }
+        .game-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            margin-top: 50px;
+        }
+        .question {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .answer-input {
+            font-size: 20px;
+            padding: 5px;
+            text-align: center;
+            width: 200px;
+        }
+        .btn {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        .btn:hover {
+            background-color: #218838;
+        }
+        .timer {
+            font-size: 20px;
+            margin-top: 10px;
+            color: red;
+        }
+        .result {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="question" id="question">Loading...</div>
+        <input type="text" id="answer" class="answer-input" placeholder="Enter Answer">
+        <button class="btn" onclick="checkAnswer()">Submit</button>
+        <div class="timer" id="timer">Time Left: 20s</div>
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        let questions = [
+            { clue: "John's mother is the sister of Peter. Peter is the father of Sam. How is John related to Sam?", answer: "COUSIN" },
+            { clue: "What comes next in the series: A, C, F, J, O, ?", answer: "U" },
+            { clue: "Find the missing number: 2, 6, 12, 20, 30, ?", answer: "42" },
+            { clue: "If in a certain code, 'APPLE' is written as 'ELPPA', how is 'WORLD' written?", answer: "DLROW" },
+            { clue: "John is ranked 5th from the top and 15th from the bottom in a class. How many students are there?", answer: "19" },
+            { clue: "What comes next in the series: Z, X, U, Q, L, ?", answer: "F" },
+            { clue: "Find the odd one out: Dog, Cat, Rabbit, Eagle", answer: "EAGLE" },
+            { clue: "If 2+3=10, 3+7=35, 4+5=20, then 5+6=?", answer: "30" },
+            { clue: "Which word does not belong? Apple, Orange, Mango, Carrot", answer: "CARROT" },
+            { clue: "Father's age is twice the sum of his two children's ages. If children are 10 and 8, what is the father's age?", answer: "36" },
+            { clue: "What is the missing number in the sequence: 1, 4, 9, 16, 25, ?", answer: "36" },
+            { clue: "A clock shows 3:15. What is the angle between the hour and minute hands?", answer: "7.5" },
+            { clue: "If in a certain code, 'LION' is written as 'NLOI', how is 'TIGER' written?", answer: "RETGI" },
+            { clue: "If P is the father of Q, and Q is the mother of R, how is P related to R?", answer: "GRANDFATHER" },
+            { clue: "Find the missing letter: B, D, G, K, ?", answer: "P" },
+            { clue: "How many squares are there in a chessboard?", answer: "204" },
+            { clue: "Find the missing number: 5, 10, 20, 40, ?", answer: "80" },
+            { clue: "A family consists of six members: A, B, C, D, E, and F. A and B are married. C is the son of A. D is A's brother. E is B’s mother. F is A’s father. How is D related to C?", answer: "UNCLE" },
+            { clue: "What comes next in the sequence: 3, 6, 11, 18, 27, ?", answer: "38" },
+            { clue: "Find the missing letter: A, C, F, J, ?, U", answer: "O" },
+            { clue: "If in a certain code, 'SUMMER' is written as 'RULNDQ', how is 'WINTER' written?", answer: "VHMUDQ" },
+            { clue: "What comes next in the sequence: 100, 81, 64, 49, ?", answer: "36" },
+            { clue: "How many triangles are there in a pentagram?", answer: "10" }
+        ];
+        
+        let currentQuestion, timeLeft, timer;
+
+        function generateQuestion() {
+            currentQuestion = questions[Math.floor(Math.random() * questions.length)];
+            document.getElementById("question").textContent = `Clue: ${currentQuestion.clue}`;
+            document.getElementById("result").textContent = "";
+            document.getElementById("answer").value = "";
+            resetTimer();
+        }
+
+        function checkAnswer() {
+            let userAnswer = document.getElementById("answer").value.toUpperCase().trim();
+            let resultText = userAnswer === currentQuestion.answer ? "Correct! 🎉" : "Wrong! Try again. ❌";
+            document.getElementById("result").textContent = resultText;
+            if (userAnswer === currentQuestion.answer) {
+                setTimeout(generateQuestion, 1500);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            timeLeft = 20;
+            document.getElementById("timer").textContent = `Time Left: ${timeLeft}s`;
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById("timer").textContent = `Time Left: ${timeLeft}s`;
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    document.getElementById("result").textContent = "Time's up! Try again.";
+                    setTimeout(generateQuestion, 1500);
+                }
+            }, 1000);
+        }
+
+        generateQuestion();
+    </script>
+</body>
+</html>
